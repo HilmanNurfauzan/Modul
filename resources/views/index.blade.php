@@ -80,62 +80,12 @@
   </div>
 
   <!-- Daftar Sepatu -->
-  <div class="container mt-5">
-    <h3 class="mb-4">Daftar Sepatu</h3>
-    <div class="row" id="container-barang">
-      <div class="col-md-4 mb-4">
-        <div class="card h-100 shoe-card">
-          <img
-            src="{{ asset('assets/AIR_FORCE_1.jpg') }}"
-            class="card-img-top"
-            alt="Sepatu 1" />
-          <div class="card-body">
-            <h5 class="card-title">Nike Air Force 1</h5>
-            <p class="card-text">Harga: Rp 1.300.000</p>
-            <p class="stok-text">Stok: 25</p>
-            <div class="d-flex justify-content-between">
-              <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
-              <button class="btn btn-outline-danger btn-wishlist w-50">Wishlist</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-4 mb-4">
-        <div class="card h-100 shoe-card">
-          <img
-            src="{{ asset('assets/AIR_JORDAN_1_LOW.jpg') }}"
-            class="card-img-top"
-            alt="Sepatu 2" />
-          <div class="card-body">
-            <h5 class="card-title">Nike Air Jordan 1 Low</h5>
-            <p class="card-text">Harga: Rp 2.500.000</p>
-            <p class="stok-text">Stok: 15</p>
-            <div class="d-flex justify-content-between">
-              <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
-              <button class="btn btn-outline-danger btn-wishlist w-50">Wishlist</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-4 mb-4">
-        <div class="card h-100 shoe-card">
-          <img
-            src="{{ asset('assets/NIKE_P_6000.jpg') }}"
-            class="card-img-top"
-            alt="Sepatu 3" />
-          <div class="card-body">
-            <h5 class="card-title">Nike P-6000</h5>
-            <p class="card-text">Harga: Rp 2.000.000</p>
-            <p class="stok-text">Stok: 20</p>
-            <div class="d-flex justify-content-between">
-              <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
-              <button class="btn btn-outline-danger btn-wishlist w-50">Wishlist</button>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Daftar Sepatu</h3>
+      <a href="{{ route('products') }}" class="text-decoration-none text-primary fw-bold">
+        Lihat Semua Produk >>>
+      </a>
     </div>
   </div>
 
@@ -154,47 +104,6 @@
           <button type="button" class="btn btn-danger" onclick="hapusWishlist()">Kosongkan</button>
         </div>
       </div>
-    </div>
-  </div>
-  </div>
-
-  <!-- Form Tambah Sepatu -->
-  <div class="container mt-5 mb-5">
-    <h3 class="mb-4">Tambah Sepatu</h3>
-
-    <div class="card p-4">
-      <form action="">
-        <div class="mb-3">
-          <label class="form-label">Nama Sepatu</label>
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Masukan nama sepatu" />
-        </div>
-        <div class="mb-3">
-          <label for="hargaSepatu" class="form-label">Harga sepatu</label>
-          <input
-            type="number"
-            class="form-control"
-            placeholder="Masukan harga sepatu" />
-        </div>
-        <div class="mb-3">
-          <label for="stokSepatu" class="form-label">Stok</label>
-          <input
-            type="number"
-            class="form-control"
-            placeholder="Masukan stok sepatu" />
-        </div>
-        <div class="mb-3">
-          <label class="form-label">Kategori</label>
-          <select class="form-select">
-            <option>Running</option>
-            <option>Basket</option>
-            <option>Casual</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-success">Simpan</button>
-      </form>
     </div>
   </div>
 

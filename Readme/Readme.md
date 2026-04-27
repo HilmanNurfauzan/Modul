@@ -120,3 +120,47 @@ session_destroy();
 Fungsi `session_destroy()` dipanggil untuk menghancurkan seluruh data session di server.
 
 ---
+
+## Penjelasan Fitur
+
+Berikut adalah detail pengerjaan pada bagian Manajemen Produk:
+
+### 1. Halaman Daftar Produk (`product.blade.php`)
+
+Halaman ini berfungsi sebagai pusat pengelolaan data sepatu. Perubahan yang dilakukan meliputi:
+
+- **Pembaruan Layout**: Menggunakan container Bootstrap untuk memastikan tampilan tetap rapi di berbagai ukuran layar.
+- **Card Produk**: Setiap sepatu ditampilkan dalam komponen Card yang memuat informasi nama, kategori (via relasi), harga (dengan format Rupiah), dan stok.
+- **Integrasi Modal**: Menambahkan tombol "Tambah Produk Baru" yang memicu munculnya modal form input, memberikan pengalaman pengguna yang lebih modern (SPA-like feeling).
+- **Pesan Notifikasi**: Implementasi session flash data untuk menampilkan alert sukses setelah berhasil menambah data.
+
+### 2. Form Input Produk (Bootstrap Modal)
+
+Untuk efisiensi ruang dan estetika, form tambah sepatu kini menggunakan **Bootstrap Modal**:
+
+- **Keamanan Form**: Menggunakan direktif `@csrf` untuk enkripsi data form sesuai standar keamanan Laravel.
+- **Kategori Dinamis**: Mengambil data kategori langsung dari database sehingga pilihan kategori pada form selalu sinkron dengan data di tabel `categories`.
+- **Validasi Sisi Server**: Form terhubung dengan sistem validasi di controller untuk memastikan data yang masuk (seperti harga dan stok) adalah angka yang valid.
+
+### 3. Logika Backend (`ProductController.php`)
+
+Controller menangani seluruh logika pertukaran data antara Model dan View:
+
+- **Method `index`**: Menggunakan teknik _Eager Loading_ (`with('category')`) untuk meminimalkan query database saat mengambil data produk beserta nama kategorinya.
+- **Method `store`**:
+    - Menerapkan validasi data yang ketat sebelum proses penyimpanan.
+    - Menggunakan Eloquent ORM (`product::create`) untuk proses _mass assignment_ yang aman dan efisien.
+    - Memberikan feedback visual ke pengguna melalui `redirect()->with('success', ...)`.
+
+### 4. Sistem Routing (`web.php`)
+
+Konfigurasi route telah disesuaikan untuk mendukung fitur CRUD:
+
+- `Route::get('/products')`: Mengarahkan pengguna ke halaman manajemen produk.
+- `Route::post('/products')`: Route khusus dengan method POST yang menangani pengiriman data dari form modal ke database.
+
+### 5. Perbaikan Navigasi (`index.blade.php`)
+
+Halaman utama (`index`) kini memiliki navigasi yang lebih jelas menuju fitur manajemen produk melalui link **"Lihat Semua Produk >>>"**, serta penghapusan elemen form statis yang redundan untuk menghindari kebingungan pengguna.
+
+---

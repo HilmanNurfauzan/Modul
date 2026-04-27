@@ -13,7 +13,7 @@
 <body>
     <div class="login-card">
         <h3>Login</h3>
-        <p>Masuk ke Sneakers Store</p>
+        <p>Masuk ke Cibaduyut Shoes</p>
 
         @if(session('error'))
             <div class="alert alert-danger">{{ session('error') }}</div>
